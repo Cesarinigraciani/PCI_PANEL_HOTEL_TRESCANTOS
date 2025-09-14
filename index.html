@@ -59,7 +59,26 @@
       color: #666;
     }
   </style>
+  
 </head>
+<script>
+  function showInfo(id) {
+    const sections = document.querySelectorAll('.info-section');
+    sections.forEach(section => section.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function showPlant(id) {
+    const plants = document.querySelectorAll('.plant-content');
+    plants.forEach(p => p.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+  }
+
+  window.onload = function() {
+    showPlant('psegunda'); // Puedes cambiar a otra planta si lo prefieres
+  };
+</script>
+
 <body>
 
 <h2>📘 Panel Técnico – PCI Hotel</h2>
@@ -88,58 +107,243 @@
     </div>
     <div id="zonas-sotano" class="info-content info-section">
       <ul>
-        <li>Z204 – Detector almacén</li>
-        <li>Z205 – Detector pasillo técnico</li>
+        <h4>📍 Zonas – Sótanos (Central 1)</h4>
+<table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; font-size: 14px;">
+  <thead style="background-color: #e0e0e0;">
+    <tr>
+      <th>Zona</th>
+      <th>Nombre sugerido</th>
+      <th>Elementos típicos</th>
+      <th>Comentarios técnicos</th>
+      <th>Código</th>
+      <th>Ubicación plano</th>
+      <th>Relé/Punto asignado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Z008</td>
+      <td>Conexión centralita obra</td>
+      <td>Módulo MDA2YLT</td>
+      <td>Conexión con centrales Cofem</td>
+      <td>Z008_S1C1B1_56</td>
+      <td>Sótano 1 – Cuarto centralita</td>
+      <td>56</td>
+    </tr>
+    <tr>
+      <td>Z010</td>
+      <td>Cuarto bombas, estados válvulas, BIE</td>
+      <td>Módulo MSTAY</td>
+      <td>Lógica técnica, sin evacuación directa</td>
+      <td>Z010_S2C1B1</td>
+      <td>Sótano 2 – Cuarto bombas / BIE PB</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Z012</td>
+      <td>Almacenes, cuartos técnicos</td>
+      <td>Detector A50S</td>
+      <td>Supervisión constante</td>
+      <td>Z012_PS1_2C1B1</td>
+      <td>Sótano 1 y 2</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>       
       </ul>
     </div>
     <div id="grupos-sotano" class="info-content info-section">
+      <h4>🧩 Grupos – Sótanos (Central 1)</h4>
       <ul>
-        <li>G001 – Sirena general</li>
-        <li><em>Lógica:</em></li>
-        <div class="flow-row">
-          <div class="step">🔍 Z204/Z205</div><div class="arrow">→</div>
-          <div class="step">✅ Evento único</div><div class="arrow">→</div>
-          <div class="step">🔔 G001 (Sirena general)</div>
-        </div>
+        <li><strong>G006 – Señal técnica compuertas</strong></li>
+        <li><strong>G007 – Señal técnica válvulas BIE</strong></li>
       </ul>
+    
+      <h5>🔄 Lógica funcional:</h5>
+    
+      <div class="flow-row">
+        <div class="step">🔍 Z010</div><div class="arrow">→</div>
+        <div class="step">✅ Evento técnico</div><div class="arrow">→</div>
+        <div class="step">📶 G006 (Compuertas)</div>
+      </div>
+    
+      <div class="flow-row">
+        <div class="step">🔍 Z012</div><div class="arrow">→</div>
+        <div class="step">✅ Supervisión constante</div><div class="arrow">→</div>
+        <div class="step">📶 G007 (Válvulas BIE)</div>
+      </div>
     </div>
-  </div>
-
+    <div class="flow-row">
+      <div class="step">🔍 Z008</div><div class="arrow">→</div>
+      <div class="step">🔗 MDA2YLT</div><div class="arrow">→</div>
+      <div class="step">📶 G006 (Enlace con central antigua)</div>
+    </div>
+    
   <!-- Planta Baja -->
   <div id="pbaja" class="plant-content">
-    <h4>🟩 Planta Baja</h4>
+    <h4>🟩 Planta Baja – Central 1</h4>
     <div class="info-buttons">
       <button onclick="showInfo('zonas-pbaja')">📍 Zonas</button>
       <button onclick="showInfo('grupos-pbaja')">🧩 Grupos</button>
     </div>
+  
     <div id="zonas-pbaja" class="info-content info-section">
-      <ul>
-        <li>Z206 – Detector recepción</li>
-        <li>Z207 – Detector cocina</li>
-        <li>Z208 – Detector comedor</li>
-        <li>Z209 – Detector escalera 3</li>
-        <li>Z210 – Detector pasillo A</li>
-      </ul>
+      <!-- Aquí va la tabla de zonas -->
     </div>
+  
+    <div id="grupos-pbaja" class="info-content info-section">
+      <!-- Aquí va la tabla de grupos + lógica funcional -->
+    </div>
+  </div>
+  <h4>📍 Zonas – Planta Baja (Lado A y B)</h4>
+<table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; font-size: 14px;">
+  <thead style="background-color: #e0e0e0;">
+    <tr>
+      <th>Zona</th>
+      <th>Nombre sugerido</th>
+      <th>Elementos típicos</th>
+      <th>Comentarios técnicos</th>
+      <th>Código</th>
+      <th>Ubicación plano</th>
+      <th>Relé/Punto asignado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Z001</td><td>Pasillo Hab, Áreas Comunes</td><td>A50H, A50SH</td><td>Supervisión constante</td><td>Z001_PBC1B1_A</td><td>Pasillo/Zonas comunes</td><td>—</td></tr>
+    <tr><td>Z002</td><td>Habitaciones</td><td>A50HI, A50SHI</td><td>Supervisión constante</td><td>Z002_PBC1B1_A</td><td>Hab 015 / Hab 031</td><td>—</td></tr>
+    <tr><td>Z003</td><td>Pulsador Manual</td><td>Pulsador Manual</td><td>Lógica técnica</td><td>Z003_PBC1B1_A_B</td><td>Planta Baja Total</td><td>—</td></tr>
+    <tr><td>Z004</td><td>Sirenas</td><td>Sirenas</td><td>Evacuación</td><td>Z004_PBC1B1_A_B</td><td>Pasillos / Zonas comunes</td><td>Todas Planta Baja</td></tr>
+    <tr><td>Z006</td><td>Compuertas Reguladas</td><td>MDA2YLT</td><td>Cierre técnico</td><td>Z006_PBC1B1_A</td><td>Pasillos / Zonas comunes</td><td>25 / 44 / 47</td></tr>
+    <tr><td>Z007</td><td>Señal técnica compuertas</td><td>MSTAY</td><td>Lógica técnica</td><td>Z007_PBC1B1_A_B</td><td>Señal técnica compuertas</td><td>—</td></tr>
+    <tr><td>Z009</td><td>Habitaciones PMR / Aseo común</td><td>KMAY + KIT emergencia</td><td>Lógica técnica</td><td>Z009_PBC1B1_A</td><td>Hab 021 / Aseo común</td><td>—</td></tr>
+    <tr><td>Z011</td><td>Control acceso Escalera Principal</td><td>MDA2YLT</td><td>Corte de acceso</td><td>Z011_PBC1B1_55_A</td><td>Acceso principal / consigna</td><td>55</td></tr>
+    <tr><td>Z013</td><td>Pasillo / Áreas comunes / Gym</td><td>A50H, A50SH</td><td>Supervisión constante</td><td>Z013_PBC1B2_B</td><td>Pasillo / Zonas comunes</td><td>—</td></tr>
+    <tr><td>Z014</td><td>Habitaciones</td><td>A50HI, A50SHI</td><td>Supervisión constante</td><td>Z014_PBC1B2_B</td><td>Hab 033 / Hab 051</td><td>—</td></tr>
+    <tr><td>Z015</td><td>Control acceso Escalera 3</td><td>MDA2YLT</td><td>Corte de acceso</td><td>Z015_PBC1B2_30_B</td><td>Acceso principal / consigna</td><td>30</td></tr>
+    <tr><td>Z016</td><td>Compuertas Reguladas</td><td>MDA2YLT</td><td>Cierre técnico</td><td>Z016_PBC1B2_B</td><td>Pasillos / Zonas comunes</td><td>22</td></tr>
+    <tr><td>Z017</td><td>Señal técnica compuertas</td><td>MSTAY</td><td>Lógica técnica</td><td>Z017_PBC1B1_B</td><td>Planta Baja</td><td>—</td></tr>
+  </tbody>
+</table>
+
     
     <div id="grupos-pbaja" class="info-content info-section">
       <ul>
+        <h4>🧩 Grupos – Planta Baja + Sótanos (Central 1 – Bucle 1)</h4>
+<table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; font-size: 14px;">
+  <thead style="background-color: #e0e0e0;">
+    <tr>
+      <th>Grupo</th>
+      <th>Zonas asociadas</th>
+      <th>Dispositivos</th>
+      <th>Función técnica</th>
+      <th>Código</th>
+      <th>Ubicación / Relé asignado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>G001</td>
+      <td>Z004</td>
+      <td>SIRAY</td>
+      <td>Activación de sirenas</td>
+      <td>G001_Z004_PBC1B1_A_B</td>
+      <td>Pasillo / Zonas comunes</td>
+    </tr>
+    <tr>
+      <td>G002</td>
+      <td>Z003</td>
+      <td>PUCAY</td>
+      <td>Pulsadores manuales</td>
+      <td>G002_Z003_PBC1B1_A_B</td>
+      <td>Pasillo / Zonas comunes</td>
+    </tr>
+    <tr>
+      <td>G003</td>
+      <td>Z009</td>
+      <td>KMAY + KIT emergencia</td>
+      <td>Emergencia PMR / lógica técnica</td>
+      <td>G003_Z009_PBC1B1_A_B</td>
+      <td>Hab 021 / Aseo común</td>
+    </tr>
+    <tr>
+      <td>G004</td>
+      <td>Z006, Z016</td>
+      <td>Módulos MDA2YLT</td>
+      <td>Cierre de compuertas reguladas</td>
+      <td>G004_Z006_PBC1B1_A</td>
+      <td>Relés 22 / 25 / 44 / 47</td>
+    </tr>
+    <tr>
+      <td>G005</td>
+      <td>Z007, Z017</td>
+      <td>Módulos MSTAY</td>
+      <td>Señales técnicas – estados compuertas</td>
+      <td>G005_Z007_PBC1B1_A_B</td>
+      <td>Pasillo / Zonas comunes</td>
+    </tr>
+    <tr>
+      <td>G006</td>
+      <td>Z008</td>
+      <td>Módulo MDA2YLT</td>
+      <td>Conexión entre centrales Cofem</td>
+      <td>G006_Z008_PS1C1B1_56</td>
+      <td>Almacén Sótano 1</td>
+    </tr>
+    <tr>
+      <td>G007</td>
+      <td>Z010</td>
+      <td>Módulo MSTAY</td>
+      <td>Señales técnicas – válvulas cuarto bombas</td>
+      <td>G007_Z010_PS2C1B1</td>
+      <td>Sótano 2</td>
+    </tr>
+    <tr>
+      <td>G008</td>
+      <td>Z011</td>
+      <td>Módulo MDA2YLT</td>
+      <td>Corte acceso escalera principal</td>
+      <td>G008_Z011_PBC1B1_A</td>
+      <td>Sótano 2</td>
+    </tr>
+    <tr>
+      <td>G009</td>
+      <td>Z015</td>
+      <td>Módulo MDA2YLT</td>
+      <td>Corte acceso escalera 3</td>
+      <td>G009_Z015_PBC1B1_B</td>
+      <td>Planta Baja Zona B / Relé 30</td>
+    </tr>
+    <tr>
+      <td>G010</td>
+      <td>Z001, Z013</td>
+      <td>Detectores A50H, A50SH</td>
+      <td>Detección en zonas comunes</td>
+      <td>G010_Z001_Z013_PBC1B1_B</td>
+      <td>Planta Baja – Zonas comunes</td>
+    </tr>
+    <tr>
+      <td>G011</td>
+      <td>Z002, Z014</td>
+      <td>Detectores A50HI, A50SHI</td>
+      <td>Detección en habitaciones</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
         <li>G002 – Compuerta escalera 3</li>
         <li>G009 – Corte escalera 3</li>
         <li>G016 – Compuerta regulada</li>
         <li><em>Lógica:</em></li>
-        <div class="flow-row">
-          <div class="step">🔍 Z206</div><div class="arrow">→</div>
+        <div class="flow-row">          
           <div class="step">✅ Evento único</div><div class="arrow">→</div>
           <div class="step">🚪 G002</div>
         </div>
-        <div class="flow-row">
-          <div class="step">🔍 Z207</div><div class="arrow">→</div>
+        <div class="flow-row">          
           <div class="step">✅ Evento único</div><div class="arrow">→</div>
           <div class="step">✂️ G009</div>
         </div>
-        <div class="flow-row">
-          <div class="step">🔍 Z208/Z209/Z210</div><div class="arrow">→</div>
+        <div class="flow-row">          
           <div class="step">🖲️ Pulsador Manual</div><div class="arrow">→</div>
           <div class="step">✅ 2 eventos</div><div class="arrow">→</div>
           <div class="step">🔒 G016</div>
@@ -147,42 +351,179 @@
       </ul>
     </div>
   </div>
+  <h4>🧩 Grupos – Planta Baja (Central 1 – Bucle 1 y 2)</h4>
+<table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; font-size: 14px;">
+  <thead style="background-color: #e0e0e0;">
+    <tr>
+      <th>Grupo</th>
+      <th>Zonas asociadas</th>
+      <th>Dispositivos</th>
+      <th>Función técnica</th>
+      <th>Código</th>
+      <th>Ubicación / Relé asignado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>G001</td><td>Z004</td><td>SIRAY</td><td>Activación de sirenas</td><td>G001_Z004_PBC1B1_A_B</td><td>Pasillo / Zonas comunes</td></tr>
+    <tr><td>G002</td><td>Z003</td><td>PUCAY</td><td>Pulsadores manuales</td><td>G002_Z003_PBC1B1_A_B</td><td>Pasillo / Zonas comunes</td></tr>
+    <tr><td>G003</td><td>Z009</td><td>KMAY + KIT emergencia</td><td>Emergencia PMR / lógica técnica</td><td>G003_Z009_PBC1B1_A_B</td><td>Hab 021 / Aseo común</td></tr>
+    <tr><td>G004</td><td>Z006, Z016</td><td>MDA2YLT</td><td>Cierre de compuertas reguladas</td><td>G004_Z006_PBC1B1_A</td><td>Relés 22 / 25 / 44 / 47</td></tr>
+    <tr><td>G005</td><td>Z007, Z017</td><td>MSTAY</td><td>Señales técnicas – estados compuertas</td><td>G005_Z007_PBC1B1_A_B</td><td>Pasillo / Zonas comunes</td></tr>
+    <tr><td>G006</td><td>Z008</td><td>MDA2YLT</td><td>Conexión entre centrales Cofem</td><td>G006_Z008_PS1C1B1_56</td><td>Almacén Sótano 1</td></tr>
+    <tr><td>G007</td><td>Z010</td><td>MSTAY</td><td>Señales técnicas – válvulas cuarto bombas</td><td>G007_Z010_PS2C1B1</td><td>Sótano 2</td></tr>
+    <tr><td>G008</td><td>Z011</td><td>MDA2YLT</td><td>Corte acceso escalera principal</td><td>G008_Z011_PBC1B1_A</td><td>Sótano 2</td></tr>
+    <tr><td>G009</td><td>Z015</td><td>MDA2YLT</td><td>Corte acceso escalera 3</td><td>G009_Z015_PBC1B1_B</td><td>Planta Baja Zona B / Relé 30</td></tr>
+    <tr><td>G010</td><td>Z001, Z013</td><td>A50H, A50SH</td><td>Detección en zonas comunes</td><td>G010_Z001_Z013_PBC1B1_B</td><td>Planta Baja – Zonas comunes</td></tr>
+    <tr><td>G011</td><td>Z002, Z014</td><td>A50HI, A50SHI</td><td>Detección en habitaciones</td><td>—</td><td>—</td></tr>
+    <tr><td>G013</td><td>Z013</td><td>A50H, A50SH</td><td>Detección en áreas comunes</td><td>G013_Z013_PBC1B2_B</td><td>Pasillo / Zonas comunes</td></tr>
+    <tr><td>G014</td><td>Z014</td><td>A50HI, A50SHI</td><td>Detección en habitaciones</td><td>G014_Z014_PBC1B2_B</td><td>Hab 033 / Hab 051</td></tr>
+    <tr><td>G015</td><td>Z015</td><td>MDA2YLT</td><td>Corte acceso escalera 3</td><td>G015_Z015_PBC1B2_30_B</td><td>Relé 30</td></tr>
+    <tr><td>G016</td><td>Z016</td><td>MDA2YLT</td><td>Cierre compuertas reguladas</td><td>G016_Z016_PBC1B2_B</td><td>Relé 22</td></tr>
+    <tr><td>G017</td><td>Z017</td><td>MSTAY</td><td>Señal técnica compuertas</td><td>G017_Z017_PBC1B1_B</td><td>—</td></tr>
+    <tr><td>G_MDA2_PB</td><td>Z006, Z011, Z015, Z016</td><td>MDA2YLT</td><td>Cierre compuertas reguladas</td><td>G_MDA2_PB_ABC</td><td>Todos los relés</td></tr>
+    <tr><td>G_MSTAY_PB</td><td>Z007, Z010</td><td>MSTAY</td><td>Señales técnicas</td><td>G_MSTAY_PB_ABC</td><td>Todas las señales</td></tr>
+  </tbody>
+</table>
 
-  <!-- Planta Primera -->
-  <div id="pprimera" class="plant-content">
-    <h4>🟦 Planta Primera</h4>
-    <div class="info-buttons">
-      <button onclick="showInfo('zonas-pprimera')">📍 Zonas</button>
-      <button onclick="showInfo('grupos-pprimera')">🧩 Grupos</button>
-    </div>
-    <div id="zonas-pprimera" class="info-content info-section">
-      <ul>
-        <li>Z211 – Detector habitación 101</li>
-        <li>Z212 – Detector habitación 102</li>
-        <li>Z213 – Detector pasillo B</li>
-        <li>Z214 – Detector escalera 1</li>
-        <li>Z215 – Detector PMR</li>
-      </ul>
-    </div>
-    <div id="grupos-pprimera" class="info-content info-section">
-      <ul>
-        <li>G033 – Compuertas lado A</li>
-        <li>G035 – PMR accesible</li>
-        <li><em>Lógica:</em></li>
-        <div class="flow-row">
-          <div class="step">🔍 Z211/Z212/Z213</div><div class="arrow">→</div>
-          <div class="step">🖲️ Segundo evento</div><div class="arrow">→</div>
-          <div class="step">🚪 G033</div>
-        </div>
-        <div class="flow-row">
-          <div class="step">🔍 Z214/Z215</div><div class="arrow">→</div>
-          <div class="step">♿ PMR accesible</div><div class="arrow">→</div>
-          <div class="step">🔒 G035</div>
-        </div>
-      </ul>
-    </div>
-  </div
   
+  <h5>🔄 Lógica funcional:</h5>
+  <div class="flow-row">
+    <div class="step">🔍 Z003</div><div class="arrow">→</div>
+    <div class="step">✅ Pulsador manual</div><div class="arrow">→</div>
+    <div class="step">📶 G002</div>
+  </div>
+  <div class="flow-row">
+    <div class="step">🔍 Z004</div><div class="arrow">→</div>
+    <div class="step">✅ Evento único</div><div class="arrow">→</div>
+    <div class="step">📶 G001</div>
+  </div>
+  <div class="flow-row">
+    <div class="step">🔍 Z006 + Z016</div><div class="arrow">→</div>
+    <div class="step">✅ Segundo evento</div><div class="arrow">→</div>
+    <div class="step">📶 G004</div>
+  </div>
+  <div class="flow-row">
+    <div class="step">🔍 Z007 + Z017</div><div class="arrow">→</div>
+    <div class="step">✅ Señal técnica</div><div class="arrow">→</div>
+    <div class="step">📶 G005</div>
+  </div>
+  <div class="flow-row">
+    <div class="step">🔍 Z009</div><div class="arrow">→</div>
+    <div class="step">✅ Emergencia PMR</div><div class="arrow">→</div>
+    <div class="step">📶 G003</div>
+  </div>
+  
+  <!-- Planta Primera -->
+<div id="pprimera" class="plant-content">
+  <h4>🟦 Planta Primera – Central 1</h4>
+  <button onclick="showPlant('pprimera')">🟦 Planta Primera</button>
+  <!-- Botones de navegación -->
+  <div class="info-buttons">
+    <button onclick="showInfo('zonas-pprimera')">📍 Zonas</button>
+    <button onclick="showInfo('grupos-pprimera')">🧩 Grupos</button>
+  </div>
+
+  <!-- Zonas -->
+  <div id="zonas-pprimera" class="info-content info-section">
+    <h4>📍 Zonas – Planta Primera (Lado A, B, C – Bucles 3, 4, 5)</h4>
+    <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; font-size: 14px;">
+      <thead style="background-color: #e0e0e0;">
+        <tr>
+          <th>Zona</th><th>Nombre sugerido</th><th>Elementos típicos</th><th>Comentarios técnicos</th><th>Código</th><th>Ubicación plano</th><th>Punto asignado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Z020</td><td>Pasillo Hab, Áreas Comunes</td><td>A50H, A50SH</td><td>Supervisión constante</td><td>Z020_PL1C1B3_A</td><td>Pasillo/Zonas comunes</td><td>—</td></tr>
+        <tr><td>Z021</td><td>Habitaciones</td><td>A50HI, A50SHI</td><td>Supervisión constante</td><td>Z021_PL1C1B3_A</td><td>Hab 130 / Hab 165</td><td>—</td></tr>
+        <tr><td>Z022</td><td>Compuertas Reguladas</td><td>MDA2YLT</td><td>Cierre técnico</td><td>Z022_PL1_C1B3_43_A</td><td>Ref. Hab 143</td><td>43</td></tr>
+        <tr><td>Z023</td><td>Señal técnica compuertas</td><td>MSTAY</td><td>Lógica técnica</td><td>Z023_PL1_C1B1_A</td><td>Planta Primera</td><td>—</td></tr>
+        <tr><td>Z024</td><td>Habitaciones PMR</td><td>KMAY + KIT emergencia</td><td>Lógica técnica</td><td>Z024_PL1_C1B3_5_AC</td><td>Hab 121 / 150 / 160</td><td>—</td></tr>
+        <tr><td>Z025</td><td>Pulsador Manual</td><td>Pulsador Manual</td><td>Evacuación total</td><td>Z025_PL1_C1B3_4_5_ABC</td><td>Planta Primera Total</td><td>—</td></tr>
+        <tr><td>Z026</td><td>Sirenas</td><td>SIRAY</td><td>Evacuación</td><td>Z026_PL1_C1B3_4_5_ABC</td><td>Pasillos Planta Primera</td><td>—</td></tr>
+        <tr><td>Z027</td><td>Habitaciones</td><td>A50HI, A50SHI</td><td>Supervisión constante</td><td>Z027_PL1C1B4_B</td><td>Hab 105 / Hab 167</td><td>—</td></tr>
+        <tr><td>Z028</td><td>Pasillo Hab, Áreas Comunes</td><td>A50H, A50SH</td><td>Supervisión constante</td><td>Z028_PL1C1B4_B</td><td>Pasillo/Zonas comunes</td><td>—</td></tr>
+        <tr><td>Z029</td><td>Compuertas Reguladas</td><td>MDA2YLT</td><td>Cierre técnico</td><td>Z029_PL1_C1B4_35_B</td><td>Ref. Hab 167</td><td>35 / 32</td></tr>
+        <tr><td>Z030</td><td>Señal técnica compuertas</td><td>MSTAY</td><td>Lógica técnica</td><td>Z030_PL1_C1B4_B</td><td>Planta Primera</td><td>—</td></tr>
+        <tr><td>Z031</td><td>Señal técnica válvulas BIE</td><td>MSTAY</td><td>Lógica técnica</td><td>Z032_PL1_C1B4_B</td><td>Planta Primera</td><td>—</td></tr>
+        <tr><td>Z032</td><td>Habitaciones</td><td>A50HI, A50SHI</td><td>Supervisión constante</td><td>Z031_PL1C1B5_C</td><td>Hab 108 / Hab 137</td><td>—</td></tr>
+        <tr><td>Z033</td><td>Pasillo Hab, Áreas Comunes</td><td>A50H, A50SH</td><td>Supervisión constante</td><td>Z033_PL1C1B5_C</td><td>Pasillo/Zonas comunes</td><td>—</td></tr>
+        <tr><td>Z034</td><td>Compuertas Reguladas</td><td>MDA2YLT</td><td>Cierre técnico</td><td>Z034_PL1C1B5_31_C</td><td>Ref. Hab 167</td><td>31</td></tr>
+        <tr><td>Z035</td><td>Señal técnica compuertas</td><td>MSTAY</td><td>Lógica técnica</td><td>Z035_PL1C1B5_C</td><td>Planta Primera</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Grupos -->
+  <div id="grupos-pprimera" class="info-content info-section">
+    <h4>🧩 Grupos – Planta Primera (Bucles 3, 4, 5)</h4>
+    <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; font-size: 14px;">
+      <thead style="background-color: #e0e0e0;">
+        <tr>
+          <th>Grupo</th><th>Zonas</th><th>Dispositivos</th><th>Función</th><th>Código</th><th>Ubicación / Punto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>G031</td><td>Z020</td><td>A50H, A50SH</td><td>Detección Lado A</td><td>G031_Z020_PL1C1B3_A</td><td>—</td></tr>
+        <tr><td>G032</td><td>Z021</td><td>A50HI, A50SHI</td><td>Detección Lado A</td><td>G032_Z021_PL1C1B3_A</td><td>—</td></tr>
+        <tr><td>G033</td><td>Z022</td><td>MDA2YLT</td><td>Compuertas Lado A</td><td>G033_Z022_PL1C1B3_43_A</td><td>43</td></tr>
+        <tr><td>G034</td><td>Z023</td><td>MSTAY</td><td>Señales técnicas</td><td>G034_Z023_PL1C1B3_A</td><td>—</td></tr>
+        <tr><td>G035</td><td>Z024</td><td>KMAY + KIT emergencia</td><td>PMR Lado A</td><td>G035_Z024_PL1C1B3_5_AC</td><td>—</td></tr>
+        <tr><td>G036</td><td>Z028</td><td>A50H, A50SH</td><td>Detección Lado B</td><td>G036_Z028_PL1C1B4_B</td><td>—</td></tr>
+        <tr><td>G037</td><td>Z027</td><td>A50HI, A50SHI</td
+          </tbody>
+        </table>
+      </div>
+      <h5>🔄 Lógica funcional – Activación de grupos</h5>
+
+      <!-- Lado A -->
+      <div class="flow-row">
+        <div class="step">🔍 Z020 / Z021</div><div class="arrow">→</div>
+        <div class="step">✅ Detección Lado A</div><div class="arrow">→</div>
+        <div class="step">📶 G032, G033, G039</div>
+      </div>
+      
+      <!-- Lado B -->
+      <div class="flow-row">
+        <div class="step">🔍 Z027 / Z028</div><div class="arrow">→</div>
+        <div class="step">✅ Detección Lado B</div><div class="arrow">→</div>
+        <div class="step">📶 G035, G038, G039</div>
+      </div>
+      
+      <!-- Lado C -->
+      <div class="flow-row">
+        <div class="step">🔍 Z031 / Z033</div><div class="arrow">→</div>
+        <div class="step">✅ Detección Lado C</div><div class="arrow">→</div>
+        <div class="step">📶 G037, G040, G039</div>
+      </div>
+      
+      <!-- Combinación A + B -->
+      <div class="flow-row">
+        <div class="step">🔍 G031 + G034</div><div class="arrow">→</div>
+        <div class="step">⚠️ Detección combinada</div><div class="arrow">→</div>
+        <div class="step">📶 G038, G_MDA2_PL1ABC</div>
+      </div>
+      
+      <!-- Combinación B + C -->
+      <div class="flow-row">
+        <div class="step">🔍 G034 + G036</div><div class="arrow">→</div>
+        <div class="step">⚠️ Detección combinada</div><div class="arrow">→</div>
+        <div class="step">📶 G038, G_MDA2_PL1ABC</div>
+      </div>
+      
+      <!-- Pulsador Manual -->
+      <div class="flow-row">
+        <div class="step">🔍 Z025</div><div class="arrow">→</div>
+        <div class="step">🛑 Pulsador Manual</div><div class="arrow">→</div>
+        <div class="step">📶 G045, G032, G035, G037</div>
+      </div>
+      
+      <!-- Señal técnica MSTAY -->
+      <div class="flow-row">
+        <div class="step">🔍 Z023 / Z030 / Z032 / Z035</div><div class="arrow">→</div>
+        <div class="step">⚙️ Señal técnica MSTAY</div><div class="arrow">→</div>
+        <div class="step">📶 G_MSTAY_BIE_PL2ABC</div>
+      </div>
+           
 
 <!-- SCRIPT FUNCIONAL -->
 <script>
@@ -214,120 +555,70 @@ function showInfo(id) {
     <button onclick="showPlant('psegunda')">🏢 Planta Segunda</button>
     <button onclick="showPlant('ptercera')">🏢 Planta Tercera</button>
   </div>
+  <!-- CENTRAL 2 – PLANTA SEGUNDA -->
+<div id="psegunda" class="plant-content">
+  <h4>🟪 Planta Segunda – Central 2</h4>
 
-  <!-- Planta Segunda -->
-  <div id="psegunda" class="plant-content">
-    <h4>🏢 Planta Segunda</h4>
-    <div class="info-buttons">
-      <button onclick="showInfo('zonas-psegunda')">📍 Zonas</button>
-      <button onclick="showInfo('grupos-psegunda')">🧩 Grupos</button>
-    </div>
-
-    <div id="zonas-psegunda" class="info-content info-section">
-      <ul>
-        <li>Z040–Z041–Z049–Z051–Z056–Z057 → Detectores A50H / A50HI</li>
-        <li>Z042–Z052–Z058 → Módulos MDA2YLT (Compuertas)</li>
-        <li>Z043–Z050–Z059 → Módulos MSTAY (Señales técnicas)</li>
-        <li>Z044 → KMAY + Kit emergencia (PMR)</li>
-        <li>Z045 → Pulsador Manual</li>
-        <li>Z046–Z055 → MDA2YLT (Ascensores)</li>
-        <li>Z053–Z054 → MSTAY BIE (Válvulas BIE)</li>
-        <li>Z047 → Sirenas</li>
-      </ul>
-    </div>
-
-    <div id="grupos-psegunda" class="info-content info-section">
-      <ul>
-        <li>G050 → Z040/Z051/Z057 → Detección Lado A</li>
-        <li>G051 → Z041/Z049/Z056 → Detección Lado A</li>
-        <li>G_MDA2YLTCOM → Z042/Z052/Z058 → Compuertas Lado A</li>
-        <li>G_MSTAYCOM → Z043/Z050/Z059 → Señales técnicas</li>
-        <li>G054 → Z044 → PMR Lado A</li>
-        <li>G055 → Z046/Z055 → Compuertas Lado B</li>
-        <li>G_MSTAYBIE → Z053/Z054 → Señales técnicas BIE</li>
-        <li>G057 → Z045 → Evacuación total planta</li>
-        <li>G058 → Z047 → Sirenas planta segunda</li>
-      </ul>
-
-      <div class="flow-row">
-        <div class="step">🔍 Z040/Z051/Z057</div><div class="arrow">→</div>
-        <div class="step">✅ Evento único</div><div class="arrow">→</div>
-        <div class="step">📡 G050</div>
-      </div>
-      <div class="flow-row">
-        <div class="step">🔍 Z042/Z052/Z058</div><div class="arrow">→</div>
-        <div class="step">✅ Señal técnica</div><div class="arrow">→</div>
-        <div class="step">🔒 G_MDA2YLTCOM</div>
-      </div>
-      <div class="flow-row">
-        <div class="step">🖲️ Z045</div><div class="arrow">→</div>
-        <div class="step">✅ Confirmación</div><div class="arrow">→</div>
-        <div class="step">🚪 G057</div>
-      </div>
-    </div>
+  <!-- Botones de navegación -->
+  <div class="info-buttons">
+    <button onclick="showInfo('zonas-psegunda')">📍 Zonas</button>
+    <button onclick="showInfo('grupos-psegunda')">🧩 Grupos</button>
   </div>
-  <!-- Planta Tercera -->
-  <div id="ptercera" class="plant-content">
-    <h4>🏢 Planta Tercera</h4>
-    <div class="info-buttons">
-      <button onclick="showInfo('zonas-ptercera')">📍 Zonas</button>
-      <button onclick="showInfo('grupos-ptercera')">🧩 Grupos</button>
+
+  <!-- Zonas -->
+  <div id="zonas-psegunda" class="info-content info-section">
+    <h4>📍 Zonas – Planta Segunda (Central 2 – Lado A, B, C)</h4>
+    <ul>
+      <li><strong>Z040</strong> – Pasillo Hab A (A50H, A50SH)</li>
+      <li><strong>Z041</strong> – Habitaciones A (A50HI, A50SHI)</li>
+      <li><strong>Z042</strong> – Compuertas A (MDA2YLT)</li>
+      <li><strong>Z043</strong> – Señal técnica compuertas A (MSTAY)</li>
+      <li><strong>Z044</strong> – PMR A (KMAY + KIT)</li>
+      <li><strong>Z045</strong> – Pulsador Manual</li>
+      <li><strong>Z046</strong> – Ascensores A (MDA2YLT)</li>
+      <li><strong>Z047</strong> – Sirenas Planta</li>
+      <li><strong>Z049–Z050–Z051–Z052–Z053–Z054–Z055</strong> – Lado B</li>
+      <li><strong>Z056–Z057–Z058–Z059</strong> – Lado C</li>
+    </ul>
+  </div>
+
+  <!-- Grupos -->
+  <div id="grupos-psegunda" class="info-content info-section">
+    <h4>🧩 Grupos – Planta Segunda (Bucles 1, 2, 3)</h4>
+    <ul>
+      <li><strong>G050</strong> – Detección zonas comunes A</li>
+      <li><strong>G051</strong> – Detección habitaciones A</li>
+      <li><strong>G_MDA2YLTCOM</strong> – Compuertas A/B/C</li>
+      <li><strong>G_MSTAYCOM</strong> – Señales técnicas compuertas</li>
+      <li><strong>G054</strong> – Emergencia PMR</li>
+      <li><strong>G055</strong> – Control ascensores</li>
+      <li><strong>G_MSTAYBIE</strong> – Señales técnicas BIE</li>
+      <li><strong>G057</strong> – Pulsador Manual</li>
+      <li><strong>G058</strong> – Sirenas Planta Segunda</li>
+    </ul>
+
+    <h5>🔄 Lógica funcional</h5>
+    <div class="flow-row">
+      <div class="step">🔍 G050</div><div class="arrow">→</div>
+      <div class="step">⚙️ Señal técnica</div><div class="arrow">→</div>
+      <div class="step">📶 G052, G059</div>
     </div>
-
-    <div id="zonas-ptercera" class="info-content info-section">
-      <ul>
-        <li>Z065–Z066 → Detectores Lado A</li>
-        <li>Z069–Z070 → Detectores Lado B</li>
-        <li>Z071 → MDA2YLT (Climatización)</li>
-        <li>Z067 → Pulsador Manual</li>
-        <li>Z068 → Sirenas</li>
-      </ul>
+    <div class="flow-row">
+      <div class="step">🔍 G051</div><div class="arrow">→</div>
+      <div class="step">✅ Detección directa</div><div class="arrow">→</div>
+      <div class="step">📶 G047, G052, G050</div>
     </div>
-
-    <div id="grupos-ptercera" class="info-content info-section">
-      <ul>
-        <li>G070 → Z065 → Detección Lado A</li>
-        <li>G071 → Z066 → Detección habitaciones A</li>
-        <li>G072 → Z070 → Detección Lado B</li>
-        <li>G073 → Z069 → Detección habitaciones B</li>
-        <li>G074 → Z071 → Paro/Marcha Clima</li>
-        <li>G075 → Z067 → Evacuación planta tercera</li>
-        <li>G076 → Z068 → Sirenas planta tercera</li>
-      </ul>
-
-      <div class="flow-row">
-        <div class="step">🔍 Z065</div><div class="arrow">→</div>
-        <div class="step">✅ Evento único</div><div class="arrow">→</div>
-        <div class="step">📡 G070</div>
-      </div>
-      <div class="flow-row">
-        <div class="step">🔍 Z071</div><div class="arrow">→</div>
-        <div class="step">🌬️ Señal clima</div><div class="arrow">→</div>
-        <div class="step">🔒 G074</div>
-      </div>
-      <div class="flow-row">
-        <div class="step">🖲️ Z067</div><div class="arrow">→</div>
-        <div class="step">✅ Confirmación</div><div class="arrow">→</div>
-        <div class="step">🚪 G075</div>
-      </div>
+    <div class="flow-row">
+      <div class="step">🔍 G056 / G057</div><div class="arrow">→</div>
+      <div class="step">✅ Detección directa</div><div class="arrow">→</div>
+      <div class="step">📶 G047, G058, G059</div>
+    </div>
+    <div class="flow-row">
+      <div class="step">🔍 G055</div><div class="arrow">→</div>
+      <div class="step">⚙️ Activación por detección</div><div class="arrow">→</div>
+      <div class="step">📶 Cierre ascensores</div>
     </div>
   </div>
 </div>
-<script>
-  function showCentral(id) {
-    document.querySelectorAll('.central-content').forEach(c => c.style.display = 'none');
-    document.getElementById(id).style.display = 'block';
-    document.querySelectorAll('.plant-content').forEach(p => p.style.display = 'none');
-    document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
-  }
-  function showPlant(id) {
-    document.querySelectorAll('.plant-content').forEach(p => p.style.display = 'none');
-    document.getElementById(id).style.display = 'block';
-    document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
-  }
-  function showInfo(id) {
-    document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
-    document.getElementById(id).style.display = 'block';
-  }
-  </script>
-  
+
+
