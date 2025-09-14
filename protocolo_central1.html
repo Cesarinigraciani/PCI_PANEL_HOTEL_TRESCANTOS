@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Técnico – PCI Hotel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f9f9f9;
+    }
+    h2, h3, h4 {
+      color: #003366;
+    }
+    .central-buttons, .plant-buttons, .info-buttons {
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      margin-right: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #e0e0e0;
+      border: none;
+      border-radius: 5px;
+    }
+    .central-content, .plant-content, .info-content {
+      display: none;
+      margin-top: 20px;
+    }
+    .info-section {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .step {
+      background-color: #fff;
+      border: 1px solid #999;
+      padding: 10px 15px;
+      border-radius: 5px;
+      box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+      min-width: 160px;
+      text-align: center;
+    }
+    .arrow {
+      font-size: 24px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<h2>📘 Panel Técnico – PCI Hotel</h2>
+
+<!-- Botones por Central -->
+<div class="central-buttons">
+  <button onclick="showCentral('central1')">🔧 Central 1</button>
+  <button onclick="showCentral('central2')">🔧 Central 2</button>
+</div>
+
+<!-- CENTRAL 1 -->
+<div id="central1" class="central-content">
+  <h3>🔧 Central 1</h3>
+  <div class="plant-buttons">
+    <button onclick="showPlant('sotano')">🏢 Sótano</button>
+    <button onclick="showPlant('pbaja')">🟩 Planta Baja</button>
+    <button onclick="showPlant('pprimera')">🟦 Planta Primera</button>
+  </div>
+
+  <!-- Sótano -->
+  <div id="sotano" class="plant-content">
+    <h4>🏢 Sótano</h4>
+    <div class="info-buttons">
+      <button onclick="showInfo('zonas-sotano')">📍 Zonas</button>
+      <button onclick="showInfo('grupos-sotano')">🧩 Grupos</button>
+    </div>
+    <div id="zonas-sotano" class="info-content info-section">
+      <ul>
+        <li>Z204 – Detector almacén</li>
+        <li>Z205 – Detector pasillo técnico</li>
+      </ul>
+    </div>
+    <div id="grupos-sotano" class="info-content info-section">
+      <ul>
+        <li>G001 – Sirena general</li>
+        <li><em>Lógica:</em></li>
+        <div class="flow-row">
+          <div class="step">🔍 Z204/Z205</div><div class="arrow">→</div>
+          <div class="step">✅ Evento único</div><div class="arrow">→</div>
+          <div class="step">🔔 G001 (Sirena general)</div>
+        </div>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Planta Baja -->
+  <div id="pbaja" class="plant-content">
+    <h4>🟩 Planta Baja</h4>
+    <div class="info-buttons">
+      <button onclick="showInfo('zonas-pbaja')">📍 Zonas</button>
+      <button onclick="showInfo('grupos-pbaja')">🧩 Grupos</button>
+    </div>
+    <div id="zonas-pbaja" class="info-content info-section">
+      <ul>
+        <li>Z206 – Detector recepción</li>
+        <li>Z207 – Detector cocina</li>
+        <li>Z208 – Detector comedor</li>
+        <li>Z209 – Detector escalera 3</li>
+        <li>Z210 – Detector pasillo A</li>
+      </ul>
+    </div>
+    
+    <div id="grupos-pbaja" class="info-content info-section">
+      <ul>
+        <li>G002 – Compuerta escalera 3</li>
+        <li>G009 – Corte escalera 3</li>
+        <li>G016 – Compuerta regulada</li>
+        <li><em>Lógica:</em></li>
+        <div class="flow-row">
+          <div class="step">🔍 Z206</div><div class="arrow">→</div>
+          <div class="step">✅ Evento único</div><div class="arrow">→</div>
+          <div class="step">🚪 G002</div>
+        </div>
+        <div class="flow-row">
+          <div class="step">🔍 Z207</div><div class="arrow">→</div>
+          <div class="step">✅ Evento único</div><div class="arrow">→</div>
+          <div class="step">✂️ G009</div>
+        </div>
+        <div class="flow-row">
+          <div class="step">🔍 Z208/Z209/Z210</div><div class="arrow">→</div>
+          <div class="step">🖲️ Pulsador Manual</div><div class="arrow">→</div>
+          <div class="step">✅ 2 eventos</div><div class="arrow">→</div>
+          <div class="step">🔒 G016</div>
+        </div>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Planta Primera -->
+  <div id="pprimera" class="plant-content">
+    <h4>🟦 Planta Primera</h4>
+    <div class="info-buttons">
+      <button onclick="showInfo('zonas-pprimera')">📍 Zonas</button>
+      <button onclick="showInfo('grupos-pprimera')">🧩 Grupos</button>
+    </div>
+    <div id="zonas-pprimera" class="info-content info-section">
+      <ul>
+        <li>Z211 – Detector habitación 101</li>
+        <li>Z212 – Detector habitación 102</li>
+        <li>Z213 – Detector pasillo B</li>
+        <li>Z214 – Detector escalera 1</li>
+        <li>Z215 – Detector PMR</li>
+      </ul>
+    </div>
+    <div id="grupos-pprimera" class="info-content info-section">
+      <ul>
+        <li>G033 – Compuertas lado A</li>
+        <li>G035 – PMR accesible</li>
+        <li><em>Lógica:</em></li>
+        <div class="flow-row">
+          <div class="step">🔍 Z211/Z212/Z213</div><div class="arrow">→</div>
+          <div class="step">🖲️ Segundo evento</div><div class="arrow">→</div>
+          <div class="step">🚪 G033</div>
+        </div>
+        <div class="flow-row">
+          <div class="step">🔍 Z214/Z215</div><div class="arrow">→</div>
+          <div class="step">♿ PMR accesible</div><div class="arrow">→</div>
+          <div class="step">🔒 G035</div>
+        </div>
+      </ul>
+    </div>
+  </div
+  
+
+<!-- SCRIPT FUNCIONAL -->
+<script>
+function showCentral(id) {
+  document.querySelectorAll('.central-content').forEach(c => c.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('.plant-content').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
+}
+
+function showPlant(id) {
+  document.querySelectorAll('.plant-content').forEach(p => p.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
+}
+
+function showInfo(id) {
+  document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+</script>
+
+</body>
+</html>
+<!-- CENTRAL 2 -->
+<div id="central2" class="central-content">
+  <h3>🔧 Central 2</h3>
+  <div class="plant-buttons">
+    <button onclick="showPlant('psegunda')">🏢 Planta Segunda</button>
+    <button onclick="showPlant('ptercera')">🏢 Planta Tercera</button>
+  </div>
+
+  <!-- Planta Segunda -->
+  <div id="psegunda" class="plant-content">
+    <h4>🏢 Planta Segunda</h4>
+    <div class="info-buttons">
+      <button onclick="showInfo('zonas-psegunda')">📍 Zonas</button>
+      <button onclick="showInfo('grupos-psegunda')">🧩 Grupos</button>
+    </div>
+
+    <div id="zonas-psegunda" class="info-content info-section">
+      <ul>
+        <li>Z040–Z041–Z049–Z051–Z056–Z057 → Detectores A50H / A50HI</li>
+        <li>Z042–Z052–Z058 → Módulos MDA2YLT (Compuertas)</li>
+        <li>Z043–Z050–Z059 → Módulos MSTAY (Señales técnicas)</li>
+        <li>Z044 → KMAY + Kit emergencia (PMR)</li>
+        <li>Z045 → Pulsador Manual</li>
+        <li>Z046–Z055 → MDA2YLT (Ascensores)</li>
+        <li>Z053–Z054 → MSTAY BIE (Válvulas BIE)</li>
+        <li>Z047 → Sirenas</li>
+      </ul>
+    </div>
+
+    <div id="grupos-psegunda" class="info-content info-section">
+      <ul>
+        <li>G050 → Z040/Z051/Z057 → Detección Lado A</li>
+        <li>G051 → Z041/Z049/Z056 → Detección Lado A</li>
+        <li>G_MDA2YLTCOM → Z042/Z052/Z058 → Compuertas Lado A</li>
+        <li>G_MSTAYCOM → Z043/Z050/Z059 → Señales técnicas</li>
+        <li>G054 → Z044 → PMR Lado A</li>
+        <li>G055 → Z046/Z055 → Compuertas Lado B</li>
+        <li>G_MSTAYBIE → Z053/Z054 → Señales técnicas BIE</li>
+        <li>G057 → Z045 → Evacuación total planta</li>
+        <li>G058 → Z047 → Sirenas planta segunda</li>
+      </ul>
+
+      <div class="flow-row">
+        <div class="step">🔍 Z040/Z051/Z057</div><div class="arrow">→</div>
+        <div class="step">✅ Evento único</div><div class="arrow">→</div>
+        <div class="step">📡 G050</div>
+      </div>
+      <div class="flow-row">
+        <div class="step">🔍 Z042/Z052/Z058</div><div class="arrow">→</div>
+        <div class="step">✅ Señal técnica</div><div class="arrow">→</div>
+        <div class="step">🔒 G_MDA2YLTCOM</div>
+      </div>
+      <div class="flow-row">
+        <div class="step">🖲️ Z045</div><div class="arrow">→</div>
+        <div class="step">✅ Confirmación</div><div class="arrow">→</div>
+        <div class="step">🚪 G057</div>
+      </div>
+    </div>
+  </div>
+  <!-- Planta Tercera -->
+  <div id="ptercera" class="plant-content">
+    <h4>🏢 Planta Tercera</h4>
+    <div class="info-buttons">
+      <button onclick="showInfo('zonas-ptercera')">📍 Zonas</button>
+      <button onclick="showInfo('grupos-ptercera')">🧩 Grupos</button>
+    </div>
+
+    <div id="zonas-ptercera" class="info-content info-section">
+      <ul>
+        <li>Z065–Z066 → Detectores Lado A</li>
+        <li>Z069–Z070 → Detectores Lado B</li>
+        <li>Z071 → MDA2YLT (Climatización)</li>
+        <li>Z067 → Pulsador Manual</li>
+        <li>Z068 → Sirenas</li>
+      </ul>
+    </div>
+
+    <div id="grupos-ptercera" class="info-content info-section">
+      <ul>
+        <li>G070 → Z065 → Detección Lado A</li>
+        <li>G071 → Z066 → Detección habitaciones A</li>
+        <li>G072 → Z070 → Detección Lado B</li>
+        <li>G073 → Z069 → Detección habitaciones B</li>
+        <li>G074 → Z071 → Paro/Marcha Clima</li>
+        <li>G075 → Z067 → Evacuación planta tercera</li>
+        <li>G076 → Z068 → Sirenas planta tercera</li>
+      </ul>
+
+      <div class="flow-row">
+        <div class="step">🔍 Z065</div><div class="arrow">→</div>
+        <div class="step">✅ Evento único</div><div class="arrow">→</div>
+        <div class="step">📡 G070</div>
+      </div>
+      <div class="flow-row">
+        <div class="step">🔍 Z071</div><div class="arrow">→</div>
+        <div class="step">🌬️ Señal clima</div><div class="arrow">→</div>
+        <div class="step">🔒 G074</div>
+      </div>
+      <div class="flow-row">
+        <div class="step">🖲️ Z067</div><div class="arrow">→</div>
+        <div class="step">✅ Confirmación</div><div class="arrow">→</div>
+        <div class="step">🚪 G075</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function showCentral(id) {
+    document.querySelectorAll('.central-content').forEach(c => c.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    document.querySelectorAll('.plant-content').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
+  }
+  function showPlant(id) {
+    document.querySelectorAll('.plant-content').forEach(p => p.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
+  }
+  function showInfo(id) {
+    document.querySelectorAll('.info-content').forEach(i => i.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+  }
+  </script>
+  
